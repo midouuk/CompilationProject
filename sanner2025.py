@@ -1,10 +1,3 @@
-'''import re 
-keywords = {
-    'programme','constante','variable','entier','reel'
-    ,'debut','fin','ou','div','mod','et','si','alors','sinon'
-    ,'tantque','faire','repeter',"jusqua",'pour','allantde',
-    'a','pas'
-}'''
 def create_token(type_name,value,line_num):
     return{'type':type_name,'value':value,'line':line_num}
 keywords = {
@@ -103,4 +96,5 @@ print("\n      --- TOKEN SEQUENCE ---")
 print(f"{'TYPE':<10} | {'VALUE':<15} | {'LINE':<5}")
 print("-" * 35)
 for t in tokens_list:
+
     print(f"{t['type']:<10} | {t['value']:<15} | {t['line']:<5}")
