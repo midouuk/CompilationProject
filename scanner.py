@@ -117,6 +117,20 @@ for ch in digits:
 
 # ================== SCANNER FUNCTION ==================
 def scan_code(input_string):
+    """
+    Perform lexical analysis on the input string.
+
+    Args:
+        input_string (str): The source code string to tokenize.
+
+    Returns:
+        list: A list of tuples (token_type, token_value) representing the tokens found.
+
+    Behavior:
+        Processes the input string character by character using a finite automaton.
+        Recognizes keywords, identifiers, numbers, and special characters.
+        Returns 'ERROR' tokens for unrecognized sequences.
+    """
     tokens = []
     state = "q0"
     buffer = ""
