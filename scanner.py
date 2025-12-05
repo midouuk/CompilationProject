@@ -88,21 +88,11 @@ KW_transition = {
 for c in filtered_letters:
     KW_transition[("q0", c)] = "q10"
 
+# States that can transition to identifier state on digit
+identifier_states = ["q10", "q1", "q93", "q17", "q60", "q75", "q53", "q37", "q62", "q70", "q85", "q82", "q46", "q30"]
 for d in digits:
-    KW_transition[("q10", d)] = "q11"
-    KW_transition[("q1", d)] = "q11"
-    KW_transition[("q93", d)] = "q11"
-    KW_transition[("q17", d)] = "q11"
-    KW_transition[("q60", d)] = "q11"
-    KW_transition[("q75", d)] = "q11"
-    KW_transition[("q53", d)] = "q11"
-    KW_transition[("q37", d)] = "q11"
-    KW_transition[("q62", d)] = "q11"
-    KW_transition[("q70", d)] = "q11"
-    KW_transition[("q85", d)] = "q11"
-    KW_transition[("q82", d)] = "q11"
-    KW_transition[("q46", d)] = "q11"
-    KW_transition[("q30", d)] = "q11"
+    for state in identifier_states:
+        KW_transition[(state, d)] = "q11"
 
 for c in letters + digits:
     KW_transition[("q11", c)] = "q11"
