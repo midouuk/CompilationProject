@@ -134,13 +134,13 @@ def scan_code(input_string):
     tokens = []
     state = "q0"
     buffer = ""
-    n = len(input_string)
+    input_length = len(input_string)
     i = 0
     
     print(f"Scanning: '{input_string}'")
     print("-" * 50)
     
-    while i < n:
+    while i < input_length:
         ch = input_string[i]
         
         # ======= Handle spaces =======
