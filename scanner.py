@@ -186,7 +186,7 @@ def scan_code(input_string):
                 buffer = ""
             
             # Handle single character errors
-            if ch != ' ':
+            if not ch.isspace():
                 tokens.append(("ERROR", ch))
                 print(f"ERROR: '{ch}'")
             
