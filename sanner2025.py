@@ -139,22 +139,16 @@ class Parser2025:
         self.errors.append(self._error("identifier", tok))
         return None
 
-    def match_number_or_identifier(self) -> bool:
-        tok = self.current()
-        if tok and (tok.type == 'number' or tok.type == 'identifier'):
-            self.pos += 1
-            return True
-        self.errors.append(self._error("number or identifier", tok))
-        return False
-
     def _error(self, expected: str, tok: Optional[Token]) -> str:
         if tok:
             return f"Syntax Error: expected {expected} at line {tok.line}, found '{tok.value}'"
         return f"Syntax Error: expected {expected} but reached end of input"
 
     def accept(self):
-        self.rules.append(f"Accept: {self.current()}")
-        self.pos += 1
+        tok = self.current()
+        if tok:
+            self.rules.append(f"Accept: {tok}")
+            self.pos += 1
 
     # Grammar parsing functions
     def parse(self):
